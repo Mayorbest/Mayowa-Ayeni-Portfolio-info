@@ -1,0 +1,172 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* =========================================================
+   ROYAL CURRENT THEME
+   Change a colour here and it updates across the whole site.
+   ========================================================= */
+
+/* ----- Light mode ----- */
+:root {
+  --page: #f5f7ff;
+  --surface: #ffffff;
+  --surface-2: #eef2fd;
+  --line: #d6ddf0;
+  --ink: #0a1128;
+  --muted: #4a5878;
+  --primary: #2563eb;
+  --electric: #0284c7;
+  --regal: #6d28d9;
+  --gold: #a8841f;
+  --grid: rgb(37 99 235 / 0.07);
+  color-scheme: light;
+}
+
+/* ----- Dark mode (default) ----- */
+.dark {
+  --page: #0a1128;
+  --surface: #13203f;
+  --surface-2: #182a52;
+  --line: #22335f;
+  --ink: #e8ecf8;
+  --muted: #94a3c4;
+  --primary: #2563eb;
+  --electric: #38bdf8;
+  --regal: #7c3aed;
+  --gold: #d4af37;
+  --grid: rgb(56 189 248 / 0.05);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-primary: var(--primary);
+  --color-electric: var(--electric);
+  --color-regal: var(--regal);
+  --color-gold: var(--gold);
+
+  --font-display: var(--font-playfair);
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-jetbrains);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--page);
+  color: var(--ink);
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+::selection {
+  background: rgb(37 99 235 / 0.35);
+}
+
+:focus-visible {
+  outline: 2px solid var(--electric);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* ----- Reusable effects ----- */
+
+@utility text-gradient-royal {
+  background-image: linear-gradient(90deg, var(--primary), var(--regal));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility glow-electric {
+  box-shadow: 0 0 22px color-mix(in srgb, var(--electric) 40%, transparent);
+}
+
+@utility glow-gold {
+  box-shadow: 0 0 30px color-mix(in srgb, var(--gold) 35%, transparent);
+}
+
+@utility bg-circuit {
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Fade-up when a section scrolls into view (see components/Reveal.tsx) */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s ease;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Slow drifting colour glows behind the hero */
+@keyframes drift-a {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(60px, 40px) scale(1.15);
+  }
+}
+@keyframes drift-b {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1.1);
+  }
+  50% {
+    transform: translate(-50px, -30px) scale(0.95);
+  }
+}
+.animate-drift-a {
+  animation: drift-a 18s ease-in-out infinite;
+}
+.animate-drift-b {
+  animation: drift-b 22s ease-in-out infinite;
+}
+
+/* Staggered links inside the mobile menu */
+@keyframes slide-in-link {
+  from {
+    opacity: 0;
+    transform: translateX(-16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.drawer-link {
+  animation: slide-in-link 0.4s ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
